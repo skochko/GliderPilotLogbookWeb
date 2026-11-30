@@ -1,10 +1,15 @@
 import { apiJson } from './client'
-import type { QualificationEvent, QualificationEventTypeOption } from '@/types/qualificationEvents'
+import type {
+  LegalityGuidance,
+  QualificationEvent,
+  QualificationEventTypeOption,
+} from '@/types/qualificationEvents'
 
 export interface QualificationEventsResponse {
   events: QualificationEvent[]
   event_types: string[]
   event_type_options?: QualificationEventTypeOption[]
+  guidance?: LegalityGuidance | null
 }
 
 export function getQualificationEvents(): Promise<QualificationEventsResponse> {
