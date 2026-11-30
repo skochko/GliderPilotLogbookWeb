@@ -11,9 +11,11 @@ import { useAuth } from '@/composables/useAuth'
 import { useFlashMessage } from '@/composables/useFlashMessage'
 import {
   DEFAULT_QUALIFICATION_EVENT_TYPES,
+  type LegalityGuidance,
   type QualificationEvent,
 } from '@/types/qualificationEvents'
 import { sortQualificationEventsNewestFirst } from '@/features/qualificationEvents/sort'
+import LegalityGuidancePanel from '@/features/qualificationEvents/v3/LegalityGuidancePanel.vue'
 
 const { show } = useFlashMessage()
 const { user } = useAuth()
@@ -21,6 +23,7 @@ const isDemo = computed(() => user.value?.is_demo ?? false)
 const events = ref<QualificationEvent[]>([])
 const eventTypes = ref<string[]>([...DEFAULT_QUALIFICATION_EVENT_TYPES])
 const eventTypeExplanations = ref<Record<string, string>>({})
+const guidance = ref<LegalityGuidance | null>(null)
 const loading = ref(true)
 const saving = ref(false)
 const error = ref<string | null>(null)
@@ -68,6 +71,7 @@ async function loadEvents(): Promise<void> {
     const response = await getQualificationEvents()
     events.value = sortQualificationEventsNewestFirst(response.events)
     eventTypes.value = response.event_types
+    guidance.value = response.guidance ?? null
     eventTypeExplanations.value = Object.fromEntries(
       (response.event_type_options ?? []).map((option) => [option.event_type, option.explanation]),
     )
@@ -78,19 +82,19 @@ async function loadEvents(): Promise<void> {
   }
 }
 
-function newEvent(): QualificationEvent {
+function newEvent(eventType?: string): QualificationEvent {
   return {
     date: '',
     place: '',
-    event_type: eventTypes.value[0] ?? '',
+    event_type: eventType ?? eventTypes.value[0] ?? '',
     date_completed: '',
     remarks: '',
   }
 }
 
-function openCreate(): void {
+function openCreate(eventType?: string): void {
   editingIndex.value = null
-  editingEvent.value = newEvent()
+  editingEvent.value = newEvent(eventType)
 }
 
 function openEdit(index: number): void {
@@ -127,9 +131,9 @@ async function saveEvents(nextEvents: QualificationEvent[]): Promise<boolean> {
       ...event,
       date: event.date_completed,
     }))
-    events.value = sortQualificationEventsNewestFirst(
-      (await updateQualificationEvents(compatibleEvents)).events,
-    )
+    const response = await updateQualificationEvents(compatibleEvents)
+    events.value = sortQualificationEventsNewestFirst(response.events)
+    guidance.value = response.guidance ?? null
     show('Qualification events saved.', 'success')
     return true
   } catch (err) {
@@ -196,7 +200,9 @@ function formatEventDate(value: string): string {
         <h1 class="text-2xl font-bold text-slate-900">Training &amp; Qualification Events</h1>
         <p class="mt-1 text-slate-600">Keep a record of your training and qualification events.</p>
       </div>
-      <ActionButton v-if="!isDemo" :disabled="loading" @click="openCreate">Add event</ActionButton>
+      <ActionButton v-if="!isDemo" :disabled="loading" @click="openCreate()"
+        >Add event</ActionButton
+      >
     </div>
 
     <div
@@ -206,6 +212,12 @@ function formatEventDate(value: string): string {
       Demo mode — training and qualification events are available for viewing only.
     </div>
 
+    <LegalityGuidancePanel
+      v-if="!loading && !error && guidance"
+      :guidance="guidance"
+      :can-add="!isDemo"
+      @add="openCreate"
+    />
     <LoadingState v-if="loading" />
     <ErrorBanner v-else-if="error" :message="error" :retry-busy="loading" @retry="loadEvents" />
     <section v-else class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
