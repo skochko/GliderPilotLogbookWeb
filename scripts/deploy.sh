@@ -23,6 +23,12 @@ log() {
 }
 
 resolve_archive_ref() {
+  # Set by the GitHub deploy workflow to the tag being released.
+  if [ -n "${DEPLOY_REF:-}" ]; then
+    printf '%s' "$DEPLOY_REF"
+    return
+  fi
+
   if git fetch origin "$BRANCH_NAME" 2>/dev/null && git rev-parse --verify "origin/$BRANCH_NAME" >/dev/null 2>&1; then
     printf 'origin/%s' "$BRANCH_NAME"
     return
@@ -70,5 +76,5 @@ fi
 docker image prune -f
 EOF
 
-tput bel
+if [ -t 1 ]; then tput bel || true; fi
 echo "Deploy completed at $(date +"%F %T")"
