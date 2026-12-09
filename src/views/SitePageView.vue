@@ -7,6 +7,7 @@ import MarkdownContent from '@/components/MarkdownContent.vue'
 import PublicPageShell from '@/components/PublicPageShell.vue'
 import { usePage } from '@/composables/usePage'
 import { getSitePageByPath } from '@/lib/sitePages'
+import { KOFI_URL } from '@/lib/support'
 
 const route = useRoute()
 const router = useRouter()
@@ -69,6 +70,25 @@ watch(
       </header>
 
       <MarkdownContent class="mt-6" :source="page.content" />
+
+      <section
+        v-if="pageType === 'about'"
+        data-testid="kofi-support"
+        class="mt-8 border-t border-slate-200 pt-6"
+      >
+        <h2 class="text-lg font-semibold text-slate-900">Support Glider Pilot Logbook</h2>
+        <p class="mt-2 text-sm text-slate-600">
+          The logbook is free. If it helps you, you can buy us a coffee on Ko-fi.
+        </p>
+        <a
+          :href="KOFI_URL"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center rounded-md bg-[#72a4f2] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#5a8fe0]"
+        >
+          Support me on Ko-fi
+        </a>
+      </section>
     </article>
   </PublicPageShell>
 </template>
