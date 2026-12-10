@@ -10,7 +10,8 @@ const sitePageRoutes = SITE_PAGE_ROUTES.map((page) => ({
   path: page.path,
   name: `page-${page.type}`,
   component: () => import('@/views/SitePageView.vue'),
-  meta: { publicPage: true },
+  // Signed-in pilots read these inside the app (header + tab bar), guests in the public shell.
+  meta: { publicPage: true, appShellWhenSignedIn: true },
 }))
 
 const router = createRouter({
