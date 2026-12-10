@@ -78,7 +78,7 @@ watch(
       >
         <h2 class="text-lg font-semibold text-slate-900">Support Glider Pilot Logbook</h2>
         <p class="mt-2 text-sm text-slate-600">
-          The logbook is free. If it helps you, you can buy us a coffee on Ko-fi.
+          The logbook is free to use. If you find it useful, you can support the project through Ko-fi. Your contributions help cover server costs and ongoing development.
         </p>
         <a
           :href="KOFI_URL"
@@ -86,7 +86,7 @@ watch(
           rel="noopener noreferrer"
           class="mt-4 inline-flex items-center rounded-md bg-[#72a4f2] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#5a8fe0]"
         >
-          Support me on Ko-fi
+          Support on Ko-fi
         </a>
       </section>
     </article>

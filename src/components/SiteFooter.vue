@@ -1,27 +1,36 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
-import ClubSiteNav from '@/components/ClubSiteNav.vue'
-import { SITE_PAGES } from '@/lib/sitePages'
+import SiteLinkItem from '@/components/SiteLinkItem.vue'
+import { FOOTER_MAIN_LINKS, LEGAL_LINKS } from '@/lib/siteLinks'
 
 const copyrightYear = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="text-center text-sm text-landing-muted">
-    <div v-if="$slots.default" class="mb-4">
+  <footer class="text-sm text-landing-muted" data-testid="site-footer">
+    <div v-if="$slots.default" class="mb-4 text-center">
       <slot />
     </div>
-    <ClubSiteNav class="mb-4" variant="footer" />
-    <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-      <RouterLink
-        v-for="item in SITE_PAGES"
-        :key="item.type"
-        :to="item.path"
-        class="transition hover:text-landing-primary hover:underline"
-      >
-        {{ item.label }}
-      </RouterLink>
+    <nav
+      class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
+      aria-label="Footer"
+    >
+      <SiteLinkItem
+        v-for="link in FOOTER_MAIN_LINKS"
+        :key="link.label"
+        :link="link"
+        class="transition hover:text-landing-primary"
+      />
     </nav>
-    <p class="mt-4">© {{ copyrightYear }} Glider Pilot Logbook. All rights reserved.</p>
+    <div
+      class="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-landing-muted/80"
+    >
+      <span>© {{ copyrightYear }} Glider Pilot Logbook</span>
+      <SiteLinkItem
+        v-for="link in LEGAL_LINKS"
+        :key="link.label"
+        :link="link"
+        class="transition hover:text-landing-primary"
+      />
+    </div>
   </footer>
 </template>

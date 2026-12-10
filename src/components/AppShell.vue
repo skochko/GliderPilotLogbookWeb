@@ -2,6 +2,8 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import GliderLogo from '@/components/GliderLogo.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
+import MobileTabBar from '@/components/MobileTabBar.vue'
+import { useStandalone } from '@/composables/useStandalone'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuth } from '@/composables/useAuth'
 import { useDisplaySettings } from '@/composables/useDisplaySettings'
@@ -35,6 +37,8 @@ function onGoogleReconnect(): void {
   googleReconnectRedirect(route.fullPath.split('#')[0])
 }
 const menuOpen = ref(false)
+const { standalone } = useStandalone()
+const showTabBar = computed(() => Boolean(user.value?.has_logbook) && !hideMobileChrome.value)
 const userMenuOpen = ref(false)
 const syncPanelOpen = ref(false)
 const clock = ref(Date.now())
@@ -632,12 +636,22 @@ watch(syncCompleteCount, (count, previous) => {
       </div>
     </div>
 
-    <main class="mx-auto max-w-6xl" :class="hideMobileChrome ? 'sm:px-4 sm:py-6' : 'px-4 py-6'">
+    <main
+      class="mx-auto max-w-6xl"
+      :class="[
+        hideMobileChrome ? 'sm:px-4 sm:py-6' : 'px-4 py-6',
+        showTabBar ? 'pb-24 sm:pb-6' : '',
+      ]"
+    >
       <slot />
     </main>
 
-    <div v-if="!hideMobileChrome" class="border-t border-slate-200 bg-white px-4 py-6">
+    <div
+      v-if="!hideMobileChrome && !standalone"
+      class="border-t border-slate-200 bg-white px-4 py-6"
+    >
       <SiteFooter />
     </div>
+    <MobileTabBar v-if="showTabBar" />
   </div>
 </template>

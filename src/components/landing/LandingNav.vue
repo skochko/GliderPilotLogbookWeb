@@ -4,6 +4,7 @@ import { RouterLink, useRoute } from 'vue-router'
 import GliderLogo from '@/components/GliderLogo.vue'
 import ClubSiteNav from '@/components/ClubSiteNav.vue'
 import { useAuth } from '@/composables/useAuth'
+import { KOFI_URL } from '@/lib/support'
 
 const { user } = useAuth()
 const route = useRoute()
@@ -165,6 +166,28 @@ onUnmounted(() => {
         </li>
         <li class="border-t border-landing-border pt-3">
           <ClubSiteNav variant="landing" />
+        </li>
+        <li>
+          <RouterLink
+            to="/more"
+            data-testid="mobile-nav-more"
+            class="block text-sm font-medium text-landing-secondary"
+            @click="closeNav"
+          >
+            More
+          </RouterLink>
+        </li>
+        <li>
+          <a
+            :href="KOFI_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="mobile-nav-kofi"
+            class="block text-sm font-medium text-landing-secondary"
+            @click="closeNav"
+          >
+            Support on Ko-fi
+          </a>
         </li>
         <li>
           <RouterLink

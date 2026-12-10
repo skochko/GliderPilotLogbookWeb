@@ -78,6 +78,12 @@ const router = createRouter({
       meta: { guest: true },
     },
     {
+      // Signed-in pilots see it inside the app (tab bar), guests inside the public page shell.
+      path: '/more',
+      name: 'more',
+      component: () => import('@/views/MoreView.vue'),
+    },
+    {
       path: '/unsubscribe',
       name: 'unsubscribe',
       component: () => import('@/views/UnsubscribeView.vue'),

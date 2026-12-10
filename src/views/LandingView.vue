@@ -5,6 +5,8 @@ import ClubConnectDialog from '@/components/landing/ClubConnectDialog.vue'
 import LandingNav from '@/components/landing/LandingNav.vue'
 import LandingScreenshotFrame from '@/components/landing/LandingScreenshotFrame.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
+import { useStandalone } from '@/composables/useStandalone'
+import { KOFI_URL } from '@/lib/support'
 import { useLanding } from '@/composables/useLanding'
 import { useAuth } from '@/composables/useAuth'
 import { useFlashMessage } from '@/composables/useFlashMessage'
@@ -132,6 +134,8 @@ async function openDemo(): Promise<void> {
   }
   await router.push({ name: 'dashboard' })
 }
+
+const { standalone } = useStandalone()
 </script>
 
 <template>
@@ -524,11 +528,35 @@ async function openDemo(): Promise<void> {
           </div>
         </div>
       </section>
+
+      <!-- Ko-fi support (desktop; on mobile it lives in the menu) -->
+      <section data-testid="landing-kofi" class="landing-section hidden pt-0 md:block">
+        <div class="mx-auto max-w-landing px-4 sm:px-6">
+          <div
+            class="flex items-center justify-between gap-6 rounded-2xl border border-landing-border bg-landing-card px-8 py-6"
+          >
+            <div>
+              <h2 class="text-lg font-semibold text-landing-text">Support Glider Pilot Logbook</h2>
+              <p class="mt-1 text-sm text-landing-secondary">
+                The logbook is free to use. If you find it useful, you can support the project through Ko-fi. Your contributions help cover server costs and ongoing development.
+              </p>
+            </div>
+            <a
+              :href="KOFI_URL"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex shrink-0 items-center rounded-lg bg-[#72a4f2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#5a8fe0]"
+            >
+              Support on Ko-fi
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <ClubConnectDialog :open="clubDialogOpen" @close="clubDialogOpen = false" />
 
-    <footer class="border-t border-landing-border bg-landing-card">
+    <footer v-if="!standalone" class="border-t border-landing-border bg-landing-card">
       <div class="mx-auto max-w-landing px-4 py-10 sm:px-6">
         <SiteFooter>
           <p class="mb-4 text-landing-secondary">Good lift and happy soaring!</p>
