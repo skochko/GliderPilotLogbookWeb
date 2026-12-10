@@ -357,11 +357,21 @@ watch(syncCompleteCount, (count, previous) => {
           <RouterLink
             v-if="showMobileAddFlight"
             :to="{ path: '/flights/new', query: { returnTo: route.fullPath } }"
-            class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-700 text-xl font-semibold leading-none text-white shadow-sm transition hover:bg-sky-800 sm:hidden"
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-700 text-white shadow-sm transition hover:bg-sky-800 sm:hidden"
             aria-label="Add flight"
             data-testid="mobile-add-flight"
           >
-            +
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </RouterLink>
           <button
             v-if="user.has_logbook && !user.is_demo && !isSyncing"
@@ -633,6 +643,8 @@ watch(syncCompleteCount, (count, previous) => {
     <div
       v-if="!hideMobileChrome && !standalone"
       class="border-t border-slate-200 bg-white px-4 py-6"
+      :class="{ 'hidden sm:block': showTabBar }"
+      data-testid="app-footer"
     >
       <SiteFooter />
     </div>
