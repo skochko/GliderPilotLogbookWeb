@@ -2,6 +2,7 @@
 import { RouterLink, useRoute } from 'vue-router'
 import GliderLogo from '@/components/GliderLogo.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
+import { useStandalone } from '@/composables/useStandalone'
 import { useAuth } from '@/composables/useAuth'
 import { useFlashMessage } from '@/composables/useFlashMessage'
 
@@ -14,6 +15,8 @@ function continueWithGoogle(): void {
   const safeRedirect = redirect.startsWith('/') && !redirect.startsWith('//') ? redirect : ''
   login(safeRedirect ? `${window.location.origin}${safeRedirect}` : undefined)
 }
+
+const { standalone } = useStandalone()
 </script>
 
 <template>
@@ -61,7 +64,7 @@ function continueWithGoogle(): void {
         </p>
       </section>
 
-      <SiteFooter class="mt-10" />
+      <SiteFooter v-if="!standalone" class="mt-10" />
     </div>
   </div>
 </template>

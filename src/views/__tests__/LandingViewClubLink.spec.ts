@@ -40,4 +40,12 @@ describe('LandingView club request link', () => {
     expect(wrapper.find('[data-testid="club-connect-open"]').exists()).toBe(true)
     wrapper.unmount()
   })
+
+  it('shows the Ko-fi support block on the home page (desktop only)', async () => {
+    const wrapper = await mountAt('/')
+    const block = wrapper.find('[data-testid="landing-kofi"]')
+    expect(block.classes()).toEqual(expect.arrayContaining(['hidden', 'md:block']))
+    expect(block.find('a').attributes('href')).toBe('https://ko-fi.com/Q7A72C1SQ2')
+    wrapper.unmount()
+  })
 })

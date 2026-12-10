@@ -1,11 +1,6 @@
 import { onMounted, onUnmounted, ref } from 'vue'
+import { isStandaloneDisplay } from '@/composables/useStandalone'
 
-function isStandaloneDisplay(): boolean {
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    ('standalone' in navigator && (navigator as Navigator & { standalone?: boolean }).standalone === true)
-  )
-}
 
 function isIos(): boolean {
   return /iphone|ipad|ipod/i.test(navigator.userAgent)

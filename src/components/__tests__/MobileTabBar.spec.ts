@@ -1,0 +1,35 @@
+import { flushPromises, mount } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
+import { createMemoryHistory, createRouter } from 'vue-router'
+import MobileTabBar from '@/components/MobileTabBar.vue'
+
+async function mountAt(path: string) {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/:any(.*)', component: { template: '<div />' } }],
+  })
+  await router.push(path)
+  await router.isReady()
+  const wrapper = mount(MobileTabBar, { global: { plugins: [router] } })
+  await flushPromises()
+  return wrapper
+}
+
+describe('MobileTabBar', () => {
+  it('has Dashboard, Flights, Statistics and More tabs, phone only', async () => {
+    const wrapper = await mountAt('/dashboard')
+    expect(wrapper.find('nav').classes()).toContain('sm:hidden')
+    expect(wrapper.findAll('a').map((a) => a.attributes('href'))).toEqual([
+      '/dashboard',
+      '/flights',
+      '/statistics',
+      '/more',
+    ])
+  })
+
+  it('marks the current tab', async () => {
+    const wrapper = await mountAt('/more')
+    const current = wrapper.find('a[aria-current="page"]')
+    expect(current.attributes('href')).toBe('/more')
+  })
+})
