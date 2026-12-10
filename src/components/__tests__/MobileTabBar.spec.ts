@@ -16,12 +16,13 @@ async function mountAt(path: string) {
 }
 
 describe('MobileTabBar', () => {
-  it('has Dashboard, Flights, Statistics and More tabs, phone only', async () => {
+  it('has Dashboard, Flights, Training, Statistics and More tabs, phone only', async () => {
     const wrapper = await mountAt('/dashboard')
     expect(wrapper.find('nav').classes()).toContain('sm:hidden')
     expect(wrapper.findAll('a').map((a) => a.attributes('href'))).toEqual([
       '/dashboard',
       '/flights',
+      '/qualification-events',
       '/statistics',
       '/more',
     ])
@@ -35,6 +36,11 @@ describe('MobileTabBar', () => {
 
   it('keeps More highlighted on info pages opened from it', async () => {
     const wrapper = await mountAt('/about')
+    expect(wrapper.find('a[aria-current="page"]').attributes('href')).toBe('/more')
+  })
+
+  it('keeps More highlighted on screens opened from it', async () => {
+    const wrapper = await mountAt('/settings')
     expect(wrapper.find('a[aria-current="page"]').attributes('href')).toBe('/more')
   })
 })
