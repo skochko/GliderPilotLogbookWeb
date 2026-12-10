@@ -116,7 +116,7 @@ const navItems = computed(() => [
   {
     to: '/qualification-events',
     label: 'Training & Qualification Events',
-    desktopLabel: 'Training',
+    desktopLabel: 'Events',
   },
   ...(profile.value?.capabilities?.can_view_club_instructor_reports
     ? [{ to: '/club-instructors', label: 'Club Instructors', desktopLabel: 'Instructors' }]

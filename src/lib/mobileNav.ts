@@ -6,7 +6,7 @@ export const MOBILE_TABS = [
   { to: '/flights', label: 'Flights', icon: 'M2 16l20-6-20-6 4 6-4 6zm4-6h8' },
   {
     to: '/qualification-events',
-    label: 'Training',
+    label: 'Events',
     icon: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',
   },
   { to: '/statistics', label: 'Statistics', icon: 'M4 20V10m6 10V4m6 16v-7m4 7H2' },
