@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import GliderLogo from '@/components/GliderLogo.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import MobileTabBar from '@/components/MobileTabBar.vue'
+import { mobileParent, mobileTitle } from '@/lib/mobileNav'
 import { useStandalone } from '@/composables/useStandalone'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuth } from '@/composables/useAuth'
@@ -36,8 +37,22 @@ const showGoogleReconnect = computed(
 function onGoogleReconnect(): void {
   googleReconnectRedirect(route.fullPath.split('#')[0])
 }
-const menuOpen = ref(false)
 const { standalone } = useStandalone()
+const mobileBack = computed(() => mobileParent(route.path))
+const mobileScreenTitle = computed(() => mobileTitle(route.path) || 'Glider Pilot Logbook')
+const showMobileAddFlight = computed(
+  () => Boolean(user.value?.has_logbook) && ['/dashboard', '/flights'].includes(route.path),
+)
+
+/** Go back within the app if we came from there; otherwise to the parent screen. */
+function onMobileBack(): void {
+  const back = (window.history.state as { back?: string | null } | null)?.back
+  if (back) {
+    router.back()
+  } else if (mobileBack.value) {
+    void router.push(mobileBack.value.to)
+  }
+}
 const showTabBar = computed(() => Boolean(user.value?.has_logbook) && !hideMobileChrome.value)
 const userMenuOpen = ref(false)
 const syncPanelOpen = ref(false)
@@ -114,14 +129,6 @@ const navItems = computed(() => [
 function isActive(path: string): boolean {
   if (path === '/dashboard') return route.path === '/dashboard'
   return route.path.startsWith(path)
-}
-
-function toggleMenu(): void {
-  menuOpen.value = !menuOpen.value
-}
-
-function closeMenu(): void {
-  menuOpen.value = false
 }
 
 const refreshCoolingDown = computed(
@@ -248,7 +255,6 @@ async function onLogout(): Promise<void> {
 watch(
   () => route.path,
   () => {
-    menuOpen.value = false
     userMenuOpen.value = false
     syncPanelOpen.value = false
   },
@@ -291,38 +297,34 @@ watch(syncCompleteCount, (count, previous) => {
         class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 lg:h-16 lg:max-w-[1440px] lg:justify-start lg:gap-0 lg:px-8 lg:py-0"
       >
         <div class="flex min-w-0 items-center gap-3 sm:gap-6 lg:h-full lg:flex-1 lg:gap-8">
-          <button
+          <div
             v-if="user?.has_logbook"
-            type="button"
-            class="rounded-md p-2 text-slate-600 hover:bg-slate-100 sm:hidden"
-            aria-label="Open menu"
-            :aria-expanded="menuOpen"
-            @click="toggleMenu"
+            class="flex min-w-0 items-center gap-2 sm:hidden"
+            data-testid="mobile-header"
           >
-            <svg
-              class="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
+            <button
+              v-if="mobileBack"
+              type="button"
+              class="-ml-2 flex shrink-0 items-center gap-0.5 rounded-md px-2 py-1.5 text-sm font-medium text-sky-700 hover:bg-sky-50"
+              data-testid="mobile-back"
+              @click="onMobileBack"
             >
-              <path
-                v-if="!menuOpen"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-              <path
-                v-else
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
+              <span aria-hidden="true" class="text-xl leading-none">‹</span>
+              <span>{{ mobileBack.label }}</span>
+            </button>
+            <GliderLogo v-else size-class="h-7 w-7 shrink-0" />
+            <h1
+              v-if="!mobileBack"
+              class="truncate text-lg font-semibold text-slate-900"
+              data-testid="mobile-title"
+            >
+              {{ mobileScreenTitle }}
+            </h1>
+          </div>
           <RouterLink
             to="/dashboard"
-            class="flex min-w-0 items-center gap-2 truncate text-lg font-semibold text-sky-800 lg:shrink-0"
+            class="min-w-0 items-center gap-2 truncate text-lg font-semibold text-sky-800 lg:shrink-0"
+            :class="user?.has_logbook ? 'hidden sm:flex' : 'flex'"
           >
             <GliderLogo size-class="h-8 w-8 shrink-0" />
             <span class="truncate">Glider Pilot Logbook</span>
@@ -352,6 +354,15 @@ watch(syncCompleteCount, (count, previous) => {
           v-if="user"
           class="relative flex shrink-0 items-center gap-2 text-sm sm:gap-3 lg:ml-auto lg:whitespace-nowrap"
         >
+          <RouterLink
+            v-if="showMobileAddFlight"
+            :to="{ path: '/flights/new', query: { returnTo: route.fullPath } }"
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-700 text-xl font-semibold leading-none text-white shadow-sm transition hover:bg-sky-800 sm:hidden"
+            aria-label="Add flight"
+            data-testid="mobile-add-flight"
+          >
+            +
+          </RouterLink>
           <button
             v-if="user.has_logbook && !user.is_demo && !isSyncing"
             type="button"
@@ -547,33 +558,6 @@ watch(syncCompleteCount, (count, previous) => {
         </div>
       </section>
 
-      <nav
-        v-if="user?.has_logbook && menuOpen"
-        class="border-t border-slate-200 bg-white px-4 py-2 sm:hidden"
-      >
-        <RouterLink
-          v-for="item in navItems"
-          :key="item.to"
-          :to="item.to"
-          class="block rounded-md px-3 py-3 text-sm font-medium transition"
-          :class="
-            isActive(item.to)
-              ? 'bg-sky-100 text-sky-900'
-              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-          "
-          @click="closeMenu"
-        >
-          {{ item.label }}
-        </RouterLink>
-        <button
-          type="button"
-          class="block w-full rounded-md px-3 py-3 text-left text-sm font-medium text-red-700 transition hover:bg-red-50"
-          :disabled="mutating"
-          @click="onLogout"
-        >
-          {{ user?.is_demo ? 'Exit demo' : 'Log out' }}
-        </button>
-      </nav>
     </header>
 
     <div
