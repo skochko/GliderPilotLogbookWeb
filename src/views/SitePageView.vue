@@ -6,10 +6,13 @@ import LoadingState from '@/components/LoadingState.vue'
 import MarkdownContent from '@/components/MarkdownContent.vue'
 import PublicPageShell from '@/components/PublicPageShell.vue'
 import { usePage } from '@/composables/usePage'
+import { useAuth } from '@/composables/useAuth'
 import { getSitePageByPath } from '@/lib/sitePages'
 import { KOFI_URL } from '@/lib/support'
 
 const route = useRoute()
+const { user } = useAuth()
+const shell = computed(() => (user.value ? 'div' : PublicPageShell))
 const router = useRouter()
 const { page, loading, initialized, error, fetch, resetPageState } = usePage()
 
@@ -50,7 +53,7 @@ watch(
 </script>
 
 <template>
-  <PublicPageShell>
+  <component :is="shell">
     <LoadingState v-if="!initialized" />
 
     <ErrorBanner
@@ -90,5 +93,5 @@ watch(
         </a>
       </section>
     </article>
-  </PublicPageShell>
+  </component>
 </template>

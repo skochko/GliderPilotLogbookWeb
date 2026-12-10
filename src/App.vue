@@ -14,7 +14,9 @@ const EssentialCookiesNotice = defineAsyncComponent(
 const { user, initialized } = useAuth()
 const route = useRoute()
 
-const useAppShell = computed(() => Boolean(user.value) && !route.meta.publicPage)
+const useAppShell = computed(
+  () => Boolean(user.value) && (!route.meta.publicPage || Boolean(route.meta.appShellWhenSignedIn)),
+)
 const publicFastPath = computed(() => isPublicFastPath(route.meta))
 const showBootstrapLoading = computed(() => !initialized.value && !publicFastPath.value)
 </script>

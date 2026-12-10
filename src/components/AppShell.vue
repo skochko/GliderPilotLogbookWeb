@@ -640,7 +640,7 @@ watch(syncCompleteCount, (count, previous) => {
       class="mx-auto max-w-6xl"
       :class="[
         hideMobileChrome ? 'sm:px-4 sm:py-6' : 'px-4 py-6',
-        showTabBar ? 'pb-24 sm:pb-6' : '',
+        showTabBar ? 'pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6' : '',
       ]"
     >
       <slot />

@@ -32,4 +32,9 @@ describe('MobileTabBar', () => {
     const current = wrapper.find('a[aria-current="page"]')
     expect(current.attributes('href')).toBe('/more')
   })
+
+  it('keeps More highlighted on info pages opened from it', async () => {
+    const wrapper = await mountAt('/about')
+    expect(wrapper.find('a[aria-current="page"]').attributes('href')).toBe('/more')
+  })
 })

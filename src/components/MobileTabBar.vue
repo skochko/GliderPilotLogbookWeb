@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink, useRoute } from 'vue-router'
+import { getSitePageByPath } from '@/lib/sitePages'
 
 const route = useRoute()
 
@@ -11,6 +12,8 @@ const tabs = [
 ] as const
 
 function isActive(path: string): boolean {
+  // Info pages are opened from More, so keep More highlighted there.
+  if (path === '/more' && getSitePageByPath(route.path)) return true
   if (path === '/flights') return route.path === '/flights' || /^\/flights\/\d/.test(route.path)
   return route.path === path || route.path.startsWith(`${path}/`)
 }
@@ -19,7 +22,7 @@ function isActive(path: string): boolean {
 <template>
   <nav
     class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur sm:hidden"
-    style="padding-bottom: env(safe-area-inset-bottom)"
+    style="padding-bottom: max(0.25rem, env(safe-area-inset-bottom))"
     aria-label="Tabs"
     data-testid="mobile-tab-bar"
   >
