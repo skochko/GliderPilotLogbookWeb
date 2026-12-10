@@ -22,7 +22,7 @@ describe('mobileNav', () => {
   })
 
   it('gives screen titles', () => {
-    expect(mobileTitle('/qualification-events')).toBe('Training')
+    expect(mobileTitle('/qualification-events')).toBe('Events')
     expect(mobileTitle('/club-instructors')).toBe('Club Instructors')
     expect(mobileTitle('/privacy')).toBe('Privacy Policy')
   })
