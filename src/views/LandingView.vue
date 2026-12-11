@@ -529,11 +529,11 @@ const { standalone } = useStandalone()
         </div>
       </section>
 
-      <!-- Ko-fi support (desktop; on mobile it lives in the menu) -->
-      <section data-testid="landing-kofi" class="landing-section hidden pt-0 md:block">
+      <!-- How we are funded / Donate -->
+      <section data-testid="landing-kofi" class="landing-section pt-0">
         <div class="mx-auto max-w-landing px-4 sm:px-6">
           <div
-            class="flex items-center justify-between gap-6 rounded-2xl border border-landing-border bg-landing-card px-8 py-6"
+            class="flex flex-col items-start gap-4 rounded-2xl border border-landing-border bg-landing-card px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-6"
           >
             <div>
               <h2 class="text-lg font-semibold text-landing-text">How we are funded</h2>
