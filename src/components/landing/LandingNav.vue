@@ -186,7 +186,7 @@ onUnmounted(() => {
             class="block text-sm font-medium text-landing-secondary"
             @click="closeNav"
           >
-            Support on Ko-fi
+            Donate
           </a>
         </li>
         <li>

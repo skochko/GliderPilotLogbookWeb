@@ -46,6 +46,8 @@ describe('SitePageView Ko-fi block', () => {
     const link = wrapper.find('[data-testid="kofi-support"] a')
     expect(link.attributes('href')).toBe('https://ko-fi.com/Q7A72C1SQ2')
     expect(link.attributes('target')).toBe('_blank')
+    expect(link.text()).toBe('Donate via Ko-fi')
+    expect(wrapper.find('#funding').text()).toContain('How we are funded')
   })
 
   it('does not show the Ko-fi link on other pages', async () => {
