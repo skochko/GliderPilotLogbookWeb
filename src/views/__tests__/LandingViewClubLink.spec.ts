@@ -41,10 +41,10 @@ describe('LandingView club request link', () => {
     wrapper.unmount()
   })
 
-  it('shows the Ko-fi support block on the home page (desktop only)', async () => {
+  it('shows the funding / Donate block on the home page on all screen sizes', async () => {
     const wrapper = await mountAt('/')
     const block = wrapper.find('[data-testid="landing-kofi"]')
-    expect(block.classes()).toEqual(expect.arrayContaining(['hidden', 'md:block']))
+    expect(block.classes()).not.toContain('hidden')
     const donate = block.find('a[href="https://ko-fi.com/Q7A72C1SQ2"]')
     expect(donate.text()).toBe('Donate')
     expect(block.text()).toContain('How we are funded')
