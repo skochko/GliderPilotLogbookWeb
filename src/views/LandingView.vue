@@ -536,18 +536,22 @@ const { standalone } = useStandalone()
             class="flex items-center justify-between gap-6 rounded-2xl border border-landing-border bg-landing-card px-8 py-6"
           >
             <div>
-              <h2 class="text-lg font-semibold text-landing-text">Support Glider Pilot Logbook</h2>
+              <h2 class="text-lg font-semibold text-landing-text">How we are funded</h2>
               <p class="mt-1 text-sm text-landing-secondary">
-                The logbook is free to use. If you find it useful, you can support the project through Ko-fi. Your contributions help cover server costs and ongoing development.
+                Built by club glider pilots for glider pilots, with no subscription. Donations help
+                cover development and hosting.
+                <RouterLink to="/about#funding" class="font-medium text-landing-primary hover:underline"
+                  >Learn more</RouterLink
+                >
               </p>
             </div>
             <a
               :href="KOFI_URL"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex shrink-0 items-center rounded-lg bg-[#72a4f2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#5a8fe0]"
+              class="inline-flex shrink-0 items-center rounded-lg border border-landing-border bg-white px-5 py-2.5 text-sm font-semibold text-landing-text transition hover:border-landing-primary hover:text-landing-primary"
             >
-              Support on Ko-fi
+              Donate
             </a>
           </div>
         </div>

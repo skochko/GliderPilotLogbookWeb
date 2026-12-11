@@ -10,7 +10,7 @@ function page(path: string): SiteLink {
   return { label: found.label, to: found.path }
 }
 
-export const KOFI_LINK: SiteLink = { label: 'Support on Ko-fi', href: KOFI_URL }
+export const KOFI_LINK: SiteLink = { label: 'Donate', href: KOFI_URL }
 
 /** Short list for the footer: the pages people look for most. */
 export const FOOTER_MAIN_LINKS: SiteLink[] = [
@@ -36,7 +36,10 @@ export const MORE_GROUPS: { title: string; links: SiteLink[] }[] = [
     links: [page('/about'), page('/logbook-template'), page('/faq'), page('/help/google-drive-access'), page('/contact')],
   },
   { title: 'For clubs', links: [page('/club/downloads'), page('/club/synchronisation')] },
-  { title: 'Support', links: [KOFI_LINK] },
+  {
+    title: 'Funding',
+    links: [{ label: 'How we are funded', to: '/about#funding' }, KOFI_LINK],
+  },
   {
     title: 'Legal',
     links: [page('/privacy'), page('/terms'), page('/cookies'), page('/disclaimer')],

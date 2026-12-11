@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, watch } from 'vue'
+import { computed, nextTick, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import ErrorBanner from '@/components/ErrorBanner.vue'
 import LoadingState from '@/components/LoadingState.vue'
@@ -50,6 +50,16 @@ watch(
     void loadCurrentPage()
   },
 )
+
+// Pages load after navigation, so jump to an in-page anchor (e.g. /about#funding) once it exists.
+watch(
+  () => [page.value, route.hash] as const,
+  async ([loaded, hash]) => {
+    if (!loaded || !hash) return
+    await nextTick()
+    document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  },
+)
 </script>
 
 <template>
@@ -76,20 +86,32 @@ watch(
 
       <section
         v-if="pageType === 'about'"
+        id="funding"
         data-testid="kofi-support"
-        class="mt-8 border-t border-slate-200 pt-6"
+        class="mt-8 scroll-mt-24 border-t border-slate-200 pt-6"
       >
-        <h2 class="text-lg font-semibold text-slate-900">Support Glider Pilot Logbook</h2>
-        <p class="mt-2 text-sm text-slate-600">
-          The logbook is free to use. If you find it useful, you can support the project through Ko-fi. Your contributions help cover server costs and ongoing development.
-        </p>
+        <h2 class="text-lg font-semibold text-slate-900">How we are funded</h2>
+        <div class="mt-2 space-y-3 text-sm text-slate-600">
+          <p>
+            Glider Pilot Logbook was created by club glider pilots for glider pilots. It is not a
+            commercial enterprise, and we do not intend to charge a recurring fee or subscription.
+            However, developing the service and hosting the app have real costs that need to be
+            covered.
+          </p>
+          <p>We have chosen Ko-fi as the way to accept donations that support the service.</p>
+          <p>
+            If you are able to make a donation, or better still a regular one, we will be able to
+            keep supporting fellow glider pilots. Even the smallest donation helps us grow.
+          </p>
+          <p>Thank you from the Glider Pilot Logbook team.</p>
+        </div>
         <a
           :href="KOFI_URL"
           target="_blank"
           rel="noopener noreferrer"
           class="mt-4 inline-flex items-center rounded-md bg-[#72a4f2] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#5a8fe0]"
         >
-          Support on Ko-fi
+          Donate via Ko-fi
         </a>
       </section>
     </article>
