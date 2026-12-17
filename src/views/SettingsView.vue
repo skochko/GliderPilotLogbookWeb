@@ -434,15 +434,15 @@ async function onSubmit(): Promise<void> {
         <section v-if="shows('medical')" class="space-y-4 border-t border-slate-200 pt-6">
           <h2 class="text-lg font-semibold text-slate-900">Current medical</h2>
           <div class="grid gap-4 sm:grid-cols-2">
-            <label class="block text-sm">
+            <label v-if="canEdit('medical_type')" class="block text-sm">
               <span class="font-medium text-slate-700">Medical type</span>
               <input v-model="form.medical_type" type="text" class="field-control" />
             </label>
-            <label class="block text-sm">
+            <label v-if="canEdit('medical_issue_date')" class="block text-sm">
               <span class="font-medium text-slate-700">Issue date</span>
               <input v-model="form.medical_issue_date" type="date" class="field-control" />
             </label>
-            <label class="block text-sm">
+            <label v-if="canEdit('medical_expire_date')" class="block text-sm">
               <span class="font-medium text-slate-700">Expire date</span>
               <input v-model="form.medical_expire_date" type="date" class="field-control" />
             </label>

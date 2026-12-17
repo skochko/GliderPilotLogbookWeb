@@ -21,6 +21,25 @@ describe('settings template adapters', () => {
     expect(adapter.key).toBe('v3')
     expect(adapter.canEdit('pilot_name')).toBe(true)
     expect(adapter.canEdit('sort_direction')).toBe(false)
+    expect(adapter.shows('medical')).toBe(true)
+    expect(adapter.canEdit('medical_type')).toBe(true)
+    expect(adapter.canEdit('medical_expire_date')).toBe(true)
+    expect(adapter.canEdit('medical_issue_date')).toBe(false)
+  })
+
+  it('hides v3 medical settings when the API turns them off', () => {
+    const adapter = resolveSettingsTemplate(
+      settings({
+        template_engine: 'v3',
+        capabilities: {
+          editable_fields: ['pilot_name'],
+          display_preferences: false,
+          medical_settings: false,
+          summary_dates: false,
+        },
+      }),
+    )
+
     expect(adapter.shows('medical')).toBe(false)
   })
 

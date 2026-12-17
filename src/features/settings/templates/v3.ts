@@ -20,6 +20,8 @@ const V3_FIELDS: readonly (keyof SheetSettingsPatch)[] = [
   'prior_instructor_flight_count',
   'prior_flight_count',
   'prior_kms_flown',
+  'medical_type',
+  'medical_expire_date',
 ]
 
 export const createV3SettingsAdapter: SettingsTemplateFactory = (settings) => {
@@ -30,6 +32,7 @@ export const createV3SettingsAdapter: SettingsTemplateFactory = (settings) => {
     title: 'Pilot settings',
     description: 'Edit the pilot profile used by the v3 logbook template.',
     canEdit: (field) => editable.has(field),
-    shows: () => false,
+    shows: (section) =>
+      section === 'medical' ? (settings.capabilities?.medical_settings ?? true) : false,
   }
 }
